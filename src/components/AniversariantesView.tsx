@@ -31,6 +31,8 @@ export function AniversariantesView() {
   const isMobile = useIsMobile();
   const session = useSession();
   const writable = canWrite(session);
+  // Qualquer nível logado atualiza as informações; cadastrar e apagar continuam só com Master/Diretor.
+  const podeEditar = !!session;
 
   function carregar() {
     fetch("/api/aniversariantes")
@@ -139,8 +141,8 @@ export function AniversariantesView() {
                 <tr
                   key={a.id}
                   className={destaqueClasse(a)}
-                  onClick={writable ? () => openEdit(a) : undefined}
-                  style={writable ? { cursor: "pointer" } : undefined}
+                  onClick={podeEditar ? () => openEdit(a) : undefined}
+                  style={podeEditar ? { cursor: "pointer" } : undefined}
                 >
                   <td>{fmtDiaMes(a.dia, a.mes)}</td>
                   <td>
@@ -166,7 +168,7 @@ export function AniversariantesView() {
                 <th>Ministério(s)</th>
                 <th>Cargo Eclesiástico</th>
                 <th>Instagram</th>
-                {writable && <th style={{ textAlign: "center" }}>Ações</th>}
+                {podeEditar && <th style={{ textAlign: "center" }}>Ações</th>}
               </tr>
             </thead>
             <tbody>
@@ -190,15 +192,17 @@ export function AniversariantesView() {
                       "—"
                     )}
                   </td>
-                  {writable && (
+                  {podeEditar && (
                     <td>
                       <div className="tbl-actions">
                         <button className="tbl-action-icon" onClick={() => openEdit(a)} title="Editar">
                           <i className="fas fa-pen" />
                         </button>
-                        <button className="tbl-action-icon danger" onClick={() => setDeleteTarget(a)} title="Apagar">
-                          <i className="fas fa-trash" />
-                        </button>
+                        {writable && (
+                          <button className="tbl-action-icon danger" onClick={() => setDeleteTarget(a)} title="Apagar">
+                            <i className="fas fa-trash" />
+                          </button>
+                        )}
                       </div>
                     </td>
                   )}
@@ -211,18 +215,16 @@ export function AniversariantesView() {
 
       <ToastContainer toasts={toasts} />
 
-      {writable && (
-        <>
-          <AniversarianteModal open={modalOpen} editing={editing} onClose={() => setModalOpen(false)} onSave={handleSave} />
+      {podeEditar && <AniversarianteModal open={modalOpen} editing={editing} onClose={() => setModalOpen(false)} onSave={handleSave} />}
 
-          <ConfirmModal
-            open={!!deleteTarget}
-            title="Apagar aniversariante?"
-            text={`Apagar "${deleteTarget?.nome || "este aniversariante"}" permanentemente?`}
-            onCancel={() => setDeleteTarget(null)}
-            onConfirm={handleDelete}
-          />
-        </>
+      {writable && (
+        <ConfirmModal
+          open={!!deleteTarget}
+          title="Apagar aniversariante?"
+          text={`Apagar "${deleteTarget?.nome || "este aniversariante"}" permanentemente?`}
+          onCancel={() => setDeleteTarget(null)}
+          onConfirm={handleDelete}
+        />
       )}
     </div>
   );

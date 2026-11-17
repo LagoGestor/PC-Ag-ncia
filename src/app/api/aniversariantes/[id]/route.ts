@@ -4,9 +4,10 @@ import { getSession } from "@/lib/auth";
 import { canWrite } from "@/lib/permissions";
 import { fotoValida } from "@/lib/fotoAniversariante";
 
+// Atualizar as informações: qualquer nível logado. Apagar (abaixo) continua só com Master/Diretor.
 export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const session = await getSession();
-  if (!canWrite(session)) return NextResponse.json({ error: "Acesso negado." }, { status: 403 });
+  if (!session) return NextResponse.json({ error: "Não autenticado." }, { status: 401 });
 
   const { id } = await params;
   const body = await req.json().catch(() => null);

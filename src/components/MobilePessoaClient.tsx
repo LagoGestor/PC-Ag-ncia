@@ -128,7 +128,7 @@ export function MobilePessoaClient({ responsavel, initialTarefas }: Props) {
     <>
       <SummaryBar tarefas={naoFixas} statusFilter={statusFilter} onToggle={(s) => setStatusFilter((cur) => (cur === s ? null : s))} />
 
-      {!todasAsTarefas && <AniversariantesBanner editable={false} />}
+      {!todasAsTarefas && <AniversariantesBanner />}
 
       <div className="mobile-actions-row">
         <button className="btn btn-accent" onClick={() => setModalOpen(true)}>
