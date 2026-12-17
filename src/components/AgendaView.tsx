@@ -554,7 +554,7 @@ export function AgendaView({ list, onOpenDetail }: Props) {
                   <div
                     key={t.id}
                     className="calendar-task"
-                    style={{ borderLeftColor: STATUS_COLORS[t.status] || "var(--gray)" }}
+                    style={{ borderColor: STATUS_COLORS[t.status] || "var(--gray)" }}
                     onClick={() => onOpenDetail(t)}
                     title={t.tarefa}
                   >
