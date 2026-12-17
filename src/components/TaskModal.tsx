@@ -1,13 +1,14 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { AREAS, DIAS_SEMANA, REDES_SOCIAIS_TAREFA, RESPONSAVEIS, RESPONSAVEL_ARMAZENAR, STATUSES, Status, Tarefa, TIPOS, TIPOS_CRONOGRAMA_POSTAGENS } from "@/types";
+import { AREAS, DIAS_SEMANA, MINISTERIOS, REDES_SOCIAIS_TAREFA, RESPONSAVEIS, RESPONSAVEL_ARMAZENAR, STATUSES, Status, Tarefa, TIPOS, TIPOS_CRONOGRAMA_POSTAGENS } from "@/types";
 import { useSession } from "./SessionProvider";
 import { canEditTarefa, canWrite } from "@/lib/permissions";
 
 type FormState = {
   tarefa: string;
   area: string;
+  ministerio: string;
   tipo: string;
   redeSocial: string;
   responsavel: string;
@@ -26,6 +27,7 @@ type FormState = {
 const empty = (defaultResponsavel?: string): FormState => ({
   tarefa: "",
   area: "",
+  ministerio: "",
   tipo: "",
   redeSocial: "",
   responsavel: defaultResponsavel ?? "",
@@ -71,6 +73,7 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
       setForm({
         tarefa: editing.tarefa,
         area: editing.area,
+        ministerio: editing.ministerio ?? "",
         tipo: editing.tipo,
         redeSocial: editing.redeSocial ?? "",
         responsavel: editing.responsavel,
@@ -151,7 +154,7 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
           <div className="form-row">
             <div className="form-group">
               <label>
-                Área <span>*</span>
+                Demandante <span>*</span>
               </label>
               <select
                 className="form-control"
@@ -168,6 +171,23 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
                 ))}
               </select>
             </div>
+            <div className="form-group">
+              <label>Ministério</label>
+              <select
+                className="form-control"
+                value={form.ministerio}
+                onChange={(e) => set("ministerio", e.target.value)}
+                disabled={readOnly}
+              >
+                <option value="">Selecione...</option>
+                {MINISTERIOS.map((m) => (
+                  <option key={m}>{m}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="form-row">
             <div className="form-group">
               <label>
                 Responsável <span>*</span>
@@ -413,6 +433,7 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
                           ...editing,
                           tarefa: form.tarefa,
                           area: form.area,
+                          ministerio: form.ministerio,
                           tipo: form.tipo,
                           redeSocial: form.redeSocial,
                           responsavel: form.responsavel,

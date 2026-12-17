@@ -81,6 +81,7 @@ export function MobilePessoaClient({ responsavel, initialTarefas }: Props) {
       const created = await api.create({
         tarefa: t.tarefa,
         area: t.area,
+        ministerio: t.ministerio,
         tipo: t.tipo,
         responsavel: t.responsavel,
         descricao: t.descricao,

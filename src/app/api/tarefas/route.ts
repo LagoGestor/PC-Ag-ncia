@@ -37,6 +37,7 @@ export async function POST(req: NextRequest) {
     data: {
       tarefa: body.tarefa,
       area: body.area,
+      ministerio: body.ministerio ?? "",
       tipo: body.tipo ?? "",
       redeSocial: body.redeSocial ?? "",
       origemFixaId: body.origemFixaId ?? "",

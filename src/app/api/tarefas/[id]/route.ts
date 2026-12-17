@@ -10,6 +10,7 @@ type Params = { params: Promise<{ id: string }> };
 const FIELDS = [
   "tarefa",
   "area",
+  "ministerio",
   "tipo",
   "redeSocial",
   "responsavel",

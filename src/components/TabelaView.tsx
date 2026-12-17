@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AREAS, RESPONSAVEIS_VISIVEIS, STATUSES, STATUS_BADGE_CLASS, STATUS_COLORS, Tarefa, TIPOS } from "@/types";
+import { AREAS, MINISTERIOS, RESPONSAVEIS_VISIVEIS, STATUSES, STATUS_BADGE_CLASS, STATUS_COLORS, Tarefa, TIPOS } from "@/types";
 import { fmtDate } from "./TaskCard";
 import { Avatar } from "./Avatar";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -11,6 +11,7 @@ import { canWrite } from "@/lib/permissions";
 interface Filters {
   tarefa: string;
   area: string;
+  ministerio: string;
   tipo: string;
   responsavel: string;
   descricao: string;
@@ -23,6 +24,7 @@ interface Filters {
 const emptyFilters: Filters = {
   tarefa: "",
   area: "",
+  ministerio: "",
   tipo: "",
   responsavel: "",
   descricao: "",
@@ -64,6 +66,7 @@ export function TabelaView({ list, onEdit, onToggleArchive, onDelete }: Props) {
     let rows = list.filter((t) => {
       if (filters.tarefa && !t.tarefa.toLowerCase().includes(filters.tarefa.toLowerCase())) return false;
       if (filters.area && t.area !== filters.area) return false;
+      if (filters.ministerio && t.ministerio !== filters.ministerio) return false;
       if (filters.tipo && t.tipo !== filters.tipo) return false;
       if (filters.responsavel && t.responsavel !== filters.responsavel) return false;
       if (filters.descricao && !t.descricao.toLowerCase().includes(filters.descricao.toLowerCase())) return false;
@@ -156,11 +159,12 @@ export function TabelaView({ list, onEdit, onToggleArchive, onDelete }: Props) {
     <div className="table-wrap">
       <table>
         <colgroup>
-          <col style={{ width: "15%" }} />
+          <col style={{ width: "14%" }} />
+          <col style={{ width: "8%" }} />
           <col style={{ width: "8%" }} />
           <col style={{ width: "7%" }} />
           <col style={{ width: "10%" }} />
-          <col style={{ width: "19%" }} />
+          <col style={{ width: "12%" }} />
           <col style={{ width: "7%" }} />
           <col style={{ width: "7%" }} />
           <col style={{ width: "7%" }} />
@@ -178,11 +182,22 @@ export function TabelaView({ list, onEdit, onToggleArchive, onDelete }: Props) {
             </th>
             <th>
               <div className="th-inner">
-                <span className="th-label">Área</span>
+                <span className="th-label">Demandante</span>
                 <select className="th-filter" value={fv("area")} onChange={(e) => setFilter("area", e.target.value)}>
                   <option value="">Todas</option>
                   {AREAS.map((a) => (
                     <option key={a}>{a}</option>
+                  ))}
+                </select>
+              </div>
+            </th>
+            <th>
+              <div className="th-inner">
+                <span className="th-label">Ministério</span>
+                <select className="th-filter" value={fv("ministerio")} onChange={(e) => setFilter("ministerio", e.target.value)}>
+                  <option value="">Todos</option>
+                  {MINISTERIOS.map((m) => (
+                    <option key={m}>{m}</option>
                   ))}
                 </select>
               </div>
@@ -288,6 +303,7 @@ export function TabelaView({ list, onEdit, onToggleArchive, onDelete }: Props) {
                   <b>{t.tarefa}</b>
                 </td>
                 <td>{t.area}</td>
+                <td>{t.ministerio || "—"}</td>
                 <td>{t.tipo || "—"}</td>
                 <td>
                   <span className="resp-inline">

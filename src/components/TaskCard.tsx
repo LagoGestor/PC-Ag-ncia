@@ -54,6 +54,7 @@ export function TaskCard({ t, onEdit, onToggleArchive, onDelete, onDragStart }: 
           <div className="card-title">{t.tarefa}</div>
           <div className="card-sub">
             {t.area}
+            {t.ministerio ? ` · ${t.ministerio}` : ""}
             {t.tipo ? ` · ${t.tipo}` : ""} ·{" "}
             <span className="resp-inline">
               <Avatar name={t.responsavel} size={14} /> {t.responsavel}

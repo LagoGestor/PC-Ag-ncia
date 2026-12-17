@@ -15,7 +15,8 @@ datasource db {
 model Tarefa {
   id           String   @id @default(cuid())
   tarefa       String
-  area         String
+  area         String // exibido como "Demandante"
+  ministerio   String   @default("")
   tipo         String   @default("")
   redeSocial   String   @default("") // onde a entrega vai ao ar (Instagram, Portal LBC...) — "" = Nenhuma
   responsavel  String

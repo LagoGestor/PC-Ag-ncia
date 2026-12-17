@@ -69,8 +69,8 @@ export function AppTopbar() {
 
     autoTable(doc, {
       startY: 28,
-      head: [["Tarefa", "Área", "Tipo", "Responsável", "Status"]],
-      body: list.map((t) => [t.tarefa, t.area, t.tipo || "—", t.responsavel, t.status]),
+      head: [["Tarefa", "Demandante", "Ministério", "Tipo", "Responsável", "Status"]],
+      body: list.map((t) => [t.tarefa, t.area, t.ministerio || "—", t.tipo || "—", t.responsavel, t.status]),
       styles: { fontSize: 8, cellPadding: 3 },
       headStyles: { fillColor: [15, 26, 20] },
     });
@@ -91,8 +91,8 @@ export function AppTopbar() {
   }
 
   function exportarCSV() {
-    const cols: (keyof Tarefa)[] = ["tarefa", "area", "responsavel", "descricao", "solicitacao", "feedback", "entrega", "status"];
-    const head = cols.join(",");
+    const cols: (keyof Tarefa)[] = ["tarefa", "area", "ministerio", "responsavel", "descricao", "solicitacao", "feedback", "entrega", "status"];
+    const head = cols.map((c) => (c === "area" ? "demandante" : c)).join(",");
     const rows = tarefas.map((t) => cols.map((c) => `"${String(t[c] ?? "").replace(/"/g, '""')}"`).join(","));
     const blob = new Blob([head + "\n" + rows.join("\n")], { type: "text/csv" });
     const a = document.createElement("a");

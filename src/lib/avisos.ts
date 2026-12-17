@@ -32,6 +32,7 @@ export async function gerarFixasDaSemana(hoje: string): Promise<number> {
       data: {
         tarefa: f.tarefa,
         area: f.area,
+        ministerio: f.ministerio,
         tipo: f.tipo,
         redeSocial: f.redeSocial,
         responsavel: f.responsavel,

@@ -12,6 +12,7 @@ export interface MobileTarefa {
   id: string;
   tarefa: string;
   area: string;
+  ministerio?: string;
   tipo: string;
   responsavel: string;
   descricao: string;
@@ -67,6 +68,7 @@ export function MobileTaskCard({
 
       <div className="mob-meta">
         <span>{t.area}</span>
+        {t.ministerio && <span>· {t.ministerio}</span>}
         {showResponsavel && (
           <span className="resp-inline">
             · <Avatar name={t.responsavel} size={16} /> {t.responsavel}

@@ -3,7 +3,8 @@ export type Status = "Ativa" | "Pendente" | "Atrasada" | "Inconclusa" | "Conclu�
 export interface Tarefa {
   id: string;
   tarefa: string;
-  area: string;
+  area: string; // exibido como "Demandante"
+  ministerio: string;
   tipo: string;
   redeSocial: string;
   responsavel: string;
@@ -20,24 +21,69 @@ export interface Tarefa {
   diaSemana: string;
 }
 
-export type TarefaInput = Omit<Tarefa, "id" | "arquivada" | "fixa" | "diaSemana" | "redeSocial"> & {
+export type TarefaInput = Omit<Tarefa, "id" | "arquivada" | "fixa" | "diaSemana" | "redeSocial" | "ministerio"> & {
   fixa?: boolean;
   diaSemana?: string;
   redeSocial?: string;
+  ministerio?: string;
   origemFixaId?: string;
 };
 
 // "Nenhuma" é salvo como "" (vazio) — por isso não entra nesta lista.
 export const REDES_SOCIAIS_TAREFA = ["Instagram", "Portal LBC", "Portal Missão Global", "Instagram Missão Global", "Whatsapp", "Youtube", "Outra"];
 
+// Opções do campo "Demandante" (coluna `area` no banco).
 export const AREAS = [
-  "Comunicação",
   "Lagoinha Brasília",
-  "Ministérios LBC",
+  "Esdras Perea",
+  "Gabriela Perea",
   "Estúdio Podcast",
   "Regional DF",
   "Missão Global",
   "Lagoinha Global",
+];
+
+export const MINISTERIOS = [
+  "Agência",
+  "Administrativo",
+  "3ª Idade",
+  "À Mesa",
+  "Acolher",
+  "Art Factory",
+  "Capelania",
+  "Carisma",
+  "Centuriões",
+  "Champions",
+  "Consolidação",
+  "Crie",
+  "Diaconia",
+  "DNA Dança",
+  "Escola Bíblica",
+  "Ephatá",
+  "Evangelismo",
+  "Feira Missionária",
+  "Follow",
+  "Future",
+  "Gerações",
+  "Grupos de Crescimento",
+  "Hero",
+  "Host",
+  "Integração",
+  "Intercessão",
+  "Kids",
+  "Legacy",
+  "Link",
+  "Lagoinha Music",
+  "Meeting Grace",
+  "Pais",
+  "Plug",
+  "Rocket",
+  "Secretaria de Membros",
+  "Shine",
+  "Single",
+  "Start",
+  "Voluntários",
+  "We Care",
 ];
 
 export const TIPOS = [
@@ -152,7 +198,6 @@ export const WHATSAPP_FOTOS_RESPONSAVEL: Record<string, string> = {
 export const WHATSAPP_FOTO_AGENCIA = "/img/whatsapp_perfil_agencia.jpg";
 
 export const ICONES_AREA: Record<string, string> = {
-  "Comunicação": "/img/icone_follow.png",
   "Hero": "/img/icone_hero.png",
   "Lagoinha Brasília": "/img/icone_lagoinha.png",
   "Missão Global": "/img/icone_missao.png",

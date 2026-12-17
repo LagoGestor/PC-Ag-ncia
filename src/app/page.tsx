@@ -94,7 +94,8 @@ export default function Home() {
           t.tarefa.toLowerCase().includes(q) ||
           t.descricao.toLowerCase().includes(q) ||
           t.responsavel.toLowerCase().includes(q) ||
-          t.area.toLowerCase().includes(q)
+          t.area.toLowerCase().includes(q) ||
+          t.ministerio.toLowerCase().includes(q)
       );
     }
     return list;
@@ -156,6 +157,7 @@ export default function Home() {
       const created = await api.create({
         tarefa: t.tarefa,
         area: t.area,
+        ministerio: t.ministerio,
         tipo: t.tipo,
         responsavel: t.responsavel,
         descricao: t.descricao,
@@ -215,8 +217,8 @@ export default function Home() {
 
     autoTable(doc, {
       startY: 28,
-      head: [["Tarefa", "Área", "Tipo", "Responsável", "Status"]],
-      body: list.map((t) => [t.tarefa, t.area, t.tipo || "—", t.responsavel, t.status]),
+      head: [["Tarefa", "Demandante", "Ministério", "Tipo", "Responsável", "Status"]],
+      body: list.map((t) => [t.tarefa, t.area, t.ministerio || "—", t.tipo || "—", t.responsavel, t.status]),
       styles: { fontSize: 8, cellPadding: 3 },
       headStyles: { fillColor: [15, 26, 20] },
     });
@@ -237,8 +239,8 @@ export default function Home() {
   }
 
   function exportarCSV() {
-    const cols: (keyof Tarefa)[] = ["tarefa", "area", "responsavel", "descricao", "solicitacao", "feedback", "entrega", "status"];
-    const head = cols.join(",");
+    const cols: (keyof Tarefa)[] = ["tarefa", "area", "ministerio", "responsavel", "descricao", "solicitacao", "feedback", "entrega", "status"];
+    const head = cols.map((c) => (c === "area" ? "demandante" : c)).join(",");
     const rows = tarefas.map((t) => cols.map((c) => `"${String(t[c] ?? "").replace(/"/g, '""')}"`).join(","));
     const blob = new Blob([head + "\n" + rows.join("\n")], { type: "text/csv" });
     const a = document.createElement("a");
@@ -270,7 +272,7 @@ export default function Home() {
           <input
             type="text"
             id="globalSearch"
-            placeholder="Buscar tarefas, responsáveis, áreas..."
+            placeholder="Buscar tarefas, responsáveis, ministérios..."
             autoComplete="off"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}

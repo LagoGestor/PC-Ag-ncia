@@ -46,8 +46,8 @@ export function MobileHeaderMenu() {
 
     autoTable(doc, {
       startY: 28,
-      head: [["Tarefa", "Área", "Tipo", "Responsável", "Status"]],
-      body: list.map((t) => [t.tarefa, t.area, t.tipo || "—", t.responsavel, t.status]),
+      head: [["Tarefa", "Demandante", "Ministério", "Tipo", "Responsável", "Status"]],
+      body: list.map((t) => [t.tarefa, t.area, t.ministerio || "—", t.tipo || "—", t.responsavel, t.status]),
       styles: { fontSize: 8, cellPadding: 3 },
       headStyles: { fillColor: [15, 26, 20] },
     });
