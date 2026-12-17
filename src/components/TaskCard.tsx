@@ -24,7 +24,7 @@ export function TaskCard({ t, onEdit, onToggleArchive, onDelete, onDragStart }: 
   const writable = canWrite(session);
   const color = STATUS_COLORS[t.status] || "#666";
   const badgeClass = STATUS_BADGE_CLASS[t.status] || "";
-  const icon = ICONES_AREA[t.area] || "";
+  const icon = ICONES_AREA[t.area] || ICONES_AREA[t.ministerio] || "";
   const overdue = t.status === "Atrasada" || t.status === "Inconclusa";
 
   return (

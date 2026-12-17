@@ -166,6 +166,7 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
                 <option value="" disabled>
                   Selecione...
                 </option>
+                {form.area && !AREAS.includes(form.area) && <option>{form.area}</option>}
                 {AREAS.map((a) => (
                   <option key={a}>{a}</option>
                 ))}
@@ -180,6 +181,7 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
                 disabled={readOnly}
               >
                 <option value="">Selecione...</option>
+                {form.ministerio && !MINISTERIOS.includes(form.ministerio) && <option>{form.ministerio}</option>}
                 {MINISTERIOS.map((m) => (
                   <option key={m}>{m}</option>
                 ))}
