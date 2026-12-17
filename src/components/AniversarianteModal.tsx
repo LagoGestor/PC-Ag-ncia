@@ -108,7 +108,7 @@ export function AniversarianteModal({ open, editing, onClose, onSave }: Props) {
               )}
               <label className="btn btn-ghost btn-sm">
                 <i className="fas fa-camera" /> {form.foto ? "Trocar foto" : "Cadastrar foto"}
-                <input type="file" accept="image/*" onChange={handleFoto} style={{ display: "none" }} />
+                <input type="file" accept="image/*" className="sr-only" onChange={handleFoto} />
               </label>
               {form.foto && (
                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => set("foto", "")}>

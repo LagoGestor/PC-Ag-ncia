@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { AREAS, DIAS_SEMANA, MINISTERIOS, REDES_SOCIAIS_TAREFA, RESPONSAVEIS, RESPONSAVEL_ARMAZENAR, STATUSES, Status, Tarefa, TIPOS, TIPOS_CRONOGRAMA_POSTAGENS } from "@/types";
+import { AREAS, DIAS_SEMANA, MINISTERIOS, REDES_SOCIAIS_TAREFA, RESPONSAVEIS, RESPONSAVEL_ARMAZENAR, STATUSES, Status, Tarefa, TIPOS, TIPOS_CRONOGRAMA_POSTAGENS, slugify } from "@/types";
 import { useSession } from "./SessionProvider";
 import { canEditTarefa, canWrite } from "@/lib/permissions";
 import { useModal } from "@/hooks/useModal";
@@ -107,6 +107,14 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
     setForm((f) => ({ ...f, [key]: value }));
   }
 
+  // Nome oficial do ministério digitado (ignora maiúsculas e acentos); null se não existe na lista.
+  // O valor já salvo na tarefa é aceito mesmo que tenha saído da lista.
+  function ministerioOficial(): string | null {
+    const digitado = form.ministerio.trim();
+    if (!digitado || digitado === editing?.ministerio) return digitado;
+    return MINISTERIOS.find((m) => slugify(m) === slugify(digitado)) ?? null;
+  }
+
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (readOnly) return;
@@ -118,7 +126,12 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
       setError("Selecione o dia da semana da atividade fixa");
       return;
     }
-    onSave({ ...form, linksExtras: extraLinks.map((l) => l.trim()).filter(Boolean).join("\n") }, editing?.id);
+    const ministerio = ministerioOficial();
+    if (ministerio === null) {
+      setError("Escolha um Ministério da lista ou deixe o campo em branco");
+      return;
+    }
+    onSave({ ...form, ministerio, linksExtras: extraLinks.map((l) => l.trim()).filter(Boolean).join("\n") }, editing?.id);
   }
 
   return (
@@ -176,18 +189,22 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
             </div>
             <div className="form-group">
               <label htmlFor="task-campo-3">Ministério</label>
-              <select id="task-campo-3"
+              <input id="task-campo-3"
+                type="search"
+                list="lista-ministerios"
                 className="form-control"
+                placeholder="Digite para buscar..."
+                autoComplete="off"
                 value={form.ministerio}
+                onFocus={(e) => e.target.select()}
                 onChange={(e) => set("ministerio", e.target.value)}
                 disabled={readOnly}
-              >
-                <option value="">Selecione...</option>
-                {form.ministerio && !MINISTERIOS.includes(form.ministerio) && <option>{form.ministerio}</option>}
+              />
+              <datalist id="lista-ministerios">
                 {MINISTERIOS.map((m) => (
-                  <option key={m}>{m}</option>
+                  <option key={m} value={m} />
                 ))}
-              </select>
+              </datalist>
             </div>
           </div>
 
@@ -439,7 +456,7 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
                           ...editing,
                           tarefa: form.tarefa,
                           area: form.area,
-                          ministerio: form.ministerio,
+                          ministerio: ministerioOficial() ?? "",
                           tipo: form.tipo,
                           redeSocial: form.redeSocial,
                           responsavel: form.responsavel,

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRef } from "react";
 import { View } from "@/types";
 import { useSession } from "./SessionProvider";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -21,6 +22,8 @@ export function ViewTabs({ view, onSelect, ativo }: Props) {
   const session = useSession();
   const isMobile = useIsMobile();
   const writable = canWrite(session);
+  const menuMais = useRef<HTMLDivElement>(null);
+  const dentroDoMais = view === "direcionar" || view === "arquivadas" || !!ativo;
   const isDiretor = session?.nivel === "DIRETOR_CONTEUDO";
   const meuResponsavel = isDiretor ? session?.responsavel ?? "" : "";
 
@@ -60,13 +63,25 @@ export function ViewTabs({ view, onSelect, ativo }: Props) {
       {aba("agenda", "fa-calendar-days", "AGENDA")}
       {!isDiretor && aba("reunioes", "fa-people-group", "REUNIÃO")}
       {aba("semanal", "fa-repeat", isMobile ? "FIXO" : "FIXOS")}
-      {!isDiretor && !isMobile && aba("direcionar", "fa-arrow-right-arrow-left", "DIRECIONAR")}
-      {writable && pagina("aniversariantes", "/aniversariantes", "fa-cake-candles", "ANIVERSARIANTES")}
-      {writable && pagina("ministerios", "/ministerios", "fa-church", "MINISTÉRIOS")}
-      {!isDiretor &&
-        (isMobile
-          ? aba("arquivadas", "fa-box-archive", "", "Arquivo")
-          : aba("arquivadas", "fa-box-archive", "ARQUIVO"))}
+      <button
+        type="button"
+        className={`tab-btn${dentroDoMais ? " active" : ""}`}
+        popoverTarget="menu-mais"
+        onClick={(e) => {
+          const botao = e.currentTarget.getBoundingClientRect();
+          const menu = menuMais.current!;
+          menu.style.top = `${botao.bottom + 4}px`;
+          menu.style.left = `${Math.max(8, Math.min(botao.left, window.innerWidth - 208))}px`;
+        }}
+      >
+        MAIS {icon("fa-chevron-down")}
+      </button>
+      <div id="menu-mais" ref={menuMais} popover="auto" className="menu-mais" onClick={() => menuMais.current?.hidePopover()}>
+        {!isDiretor && !isMobile && aba("direcionar", "fa-arrow-right-arrow-left", "DIRECIONAR")}
+        {writable && pagina("aniversariantes", "/aniversariantes", "fa-cake-candles", "ANIVERSARIANTES")}
+        {writable && pagina("ministerios", "/ministerios", "fa-church", "MINISTÉRIOS")}
+        {!isDiretor && aba("arquivadas", "fa-box-archive", "ARQUIVO")}
+      </div>
     </>
   );
 }

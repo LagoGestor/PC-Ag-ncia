@@ -152,7 +152,7 @@ export function CadastrarLoginClient() {
             )}
             <label className="btn btn-ghost btn-sm">
               <i className="fas fa-camera" /> {form.foto ? "Trocar foto" : "Anexar foto"}
-              <input type="file" accept="image/*" onChange={handleFotoChange} style={{ display: "none" }} />
+              <input type="file" accept="image/*" className="sr-only" onChange={handleFotoChange} />
             </label>
             {form.foto && (
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => setForm((f) => ({ ...f, foto: "" }))}>
