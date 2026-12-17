@@ -4,7 +4,7 @@ import { AppTopbar } from "./AppTopbar";
 import { ViewTabs } from "./ViewTabs";
 
 // Topo completo da ferramenta (topbar + abas) pras páginas avulsas, pra não perderem o menu da página principal.
-export function AppHeader({ ativo }: { ativo?: "aniversariantes" }) {
+export function AppHeader({ ativo }: { ativo?: "aniversariantes" | "ministerios" }) {
   return (
     <>
       <AppTopbar />

@@ -20,7 +20,8 @@ function destaqueClasse(a: Aniversariante): string {
   return "";
 }
 
-export function AniversariantesView() {
+// porMinisterio: aba Ministérios — mesmos cadastros, em ordem de ministério (sem ministério vai pro fim) e com a foto primeiro.
+export function AniversariantesView({ porMinisterio = false }: { porMinisterio?: boolean }) {
   const [lista, setLista] = useState<Aniversariante[]>([]);
   const [loading, setLoading] = useState(true);
   const [busca, setBusca] = useState("");
@@ -46,11 +47,18 @@ export function AniversariantesView() {
   useEffect(carregar, []);
 
   const filtrada = useMemo(() => {
-    const base = ordenarPorProximoAniversario(lista);
+    const base = porMinisterio
+      ? [...lista].sort(
+          (a, b) =>
+            Number(!a.ministerio.trim()) - Number(!b.ministerio.trim()) ||
+            a.ministerio.trim().localeCompare(b.ministerio.trim(), "pt-BR") ||
+            a.nome.localeCompare(b.nome, "pt-BR")
+        )
+      : ordenarPorProximoAniversario(lista);
     if (!busca.trim()) return base;
     const q = busca.toLowerCase();
     return base.filter((a) => a.nome.toLowerCase().includes(q) || a.ministerio.toLowerCase().includes(q));
-  }, [lista, busca]);
+  }, [lista, busca, porMinisterio]);
 
   function openNew() {
     setEditing(null);
@@ -97,8 +105,8 @@ export function AniversariantesView() {
     <div className="performance-shell">
       <div className="fixas-header">
         <div>
-          <h2 className="fixas-title">Aniversariantes</h2>
-          <p className="fixas-subtitle">Pastores e líderes do ministério</p>
+          <h2 className="fixas-title">{porMinisterio ? "Ministérios" : "Aniversariantes"}</h2>
+          <p className="fixas-subtitle">{porMinisterio ? "Pastores e líderes em ordem de ministério" : "Pastores e líderes do ministério"}</p>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           <input
@@ -111,7 +119,7 @@ export function AniversariantesView() {
           />
           {writable && (
             <button className="btn btn-accent" onClick={openNew}>
-              <i className="fas fa-plus" /> Aniversariante
+              <i className="fas fa-plus" /> {porMinisterio ? "Cadastrar" : "Aniversariante"}
             </button>
           )}
         </div>
@@ -130,10 +138,11 @@ export function AniversariantesView() {
           <table>
             <thead>
               <tr>
-                <th>Data</th>
+                {!porMinisterio && <th>Data</th>}
                 <th aria-label="Foto" style={{ width: 69 }} />
                 <th>Nome</th>
-                <th>Cargo</th>
+                <th>{porMinisterio ? "Ministério(s)" : "Cargo"}</th>
+                {porMinisterio && <th>Data</th>}
               </tr>
             </thead>
             <tbody>
@@ -144,14 +153,15 @@ export function AniversariantesView() {
                   onClick={podeEditar ? () => openEdit(a) : undefined}
                   style={podeEditar ? { cursor: "pointer" } : undefined}
                 >
-                  <td>{fmtDiaMes(a.dia, a.mes)}</td>
+                  {!porMinisterio && <td>{fmtDiaMes(a.dia, a.mes)}</td>}
                   <td>
                     <FotoAniversariante foto={a.foto} nome={a.nome} size={51} />
                   </td>
                   <td>
                     <b>{a.nome}</b>
                   </td>
-                  <td>{a.cargo || "—"}</td>
+                  <td>{(porMinisterio ? a.ministerio : a.cargo) || "—"}</td>
+                  {porMinisterio && <td>{fmtDiaMes(a.dia, a.mes)}</td>}
                 </tr>
               ))}
             </tbody>
@@ -162,11 +172,12 @@ export function AniversariantesView() {
           <table>
             <thead>
               <tr>
-                <th>Data</th>
+                {!porMinisterio && <th>Data</th>}
                 <th aria-label="Foto" style={{ width: 75 }} />
                 <th>Nome</th>
                 <th>Ministério(s)</th>
                 <th>Cargo Eclesiástico</th>
+                {porMinisterio && <th>Data</th>}
                 <th>Instagram</th>
                 {podeEditar && <th style={{ textAlign: "center" }}>Ações</th>}
               </tr>
@@ -174,7 +185,7 @@ export function AniversariantesView() {
             <tbody>
               {filtrada.map((a) => (
                 <tr key={a.id} className={destaqueClasse(a)}>
-                  <td>{fmtDiaMes(a.dia, a.mes)}</td>
+                  {!porMinisterio && <td>{fmtDiaMes(a.dia, a.mes)}</td>}
                   <td>
                     <FotoAniversariante foto={a.foto} nome={a.nome} size={57} />
                   </td>
@@ -183,6 +194,7 @@ export function AniversariantesView() {
                   </td>
                   <td>{a.ministerio || "—"}</td>
                   <td>{a.cargo || "—"}</td>
+                  {porMinisterio && <td>{fmtDiaMes(a.dia, a.mes)}</td>}
                   <td>
                     {a.instagram ? (
                       <a href={`https://instagram.com/${a.instagram}`} target="_blank" rel="noreferrer">

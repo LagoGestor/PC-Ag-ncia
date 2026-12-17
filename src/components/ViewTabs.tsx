@@ -12,7 +12,7 @@ interface Props {
   // Na página principal troca a visualização sem recarregar; fora dela (sem onSelect) os itens são links pra "/?view=...".
   onSelect?: (v: View) => void;
   // Itens que são páginas próprias (não visualizações da principal).
-  ativo?: "aniversariantes";
+  ativo?: "aniversariantes" | "ministerios";
 }
 
 // Abas do menu superior — usadas na página principal e nas páginas avulsas (Aniversariantes, Logins), pra
@@ -44,7 +44,7 @@ export function ViewTabs({ view, onSelect, ativo }: Props) {
     );
   }
 
-  function pagina(key: "aniversariantes", href: string, iconClass: string, label: string) {
+  function pagina(key: "aniversariantes" | "ministerios", href: string, iconClass: string, label: string) {
     return (
       <Link key={key} href={href} className={`tab-btn${ativo === key ? " active" : ""}`}>
         {icon(iconClass)} {label}
@@ -62,6 +62,7 @@ export function ViewTabs({ view, onSelect, ativo }: Props) {
       {aba("semanal", "fa-repeat", isMobile ? "FIXO" : "FIXOS")}
       {!isDiretor && !isMobile && aba("direcionar", "fa-arrow-right-arrow-left", "DIRECIONAR")}
       {writable && pagina("aniversariantes", "/aniversariantes", "fa-cake-candles", "ANIVERSARIANTES")}
+      {writable && pagina("ministerios", "/ministerios", "fa-church", "MINISTÉRIOS")}
       {!isDiretor &&
         (isMobile
           ? aba("arquivadas", "fa-box-archive", "", "Arquivo")

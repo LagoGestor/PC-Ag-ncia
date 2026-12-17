@@ -82,7 +82,8 @@ export async function proxy(req: NextRequest) {
       pathname === "/mobile" ||
       pathname.startsWith("/mobile/") ||
       pathname === "/minha-conta" ||
-      pathname === "/aniversariantes";
+      pathname === "/aniversariantes" ||
+      pathname === "/ministerios";
     if (!permitido) {
       const url = req.nextUrl.clone();
       url.pathname = "/mobile";
