@@ -36,7 +36,7 @@ export function MobileTaskCard({
   onEdit?: () => void;
 }) {
   const [open, setOpen] = useState(false);
-  const overdue = t.status === "Atrasada";
+  const overdue = t.status === "Atrasada" || t.status === "Inconclusa";
 
   return (
     <div className="mob-card" onClick={() => setOpen((v) => !v)}>

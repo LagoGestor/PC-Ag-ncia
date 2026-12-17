@@ -131,7 +131,7 @@ export function TabelaView({ list, onEdit, onToggleArchive, onDelete }: Props) {
           </thead>
           <tbody>
             {filtered.map((t) => {
-              const overdue = t.status === "Atrasada";
+              const overdue = t.status === "Atrasada" || t.status === "Inconclusa";
               return (
                 <tr key={t.id}>
                   <td style={{ textAlign: "center", verticalAlign: "top" }}>
@@ -276,7 +276,7 @@ export function TabelaView({ list, onEdit, onToggleArchive, onDelete }: Props) {
         </thead>
         <tbody>
           {filtered.map((t) => {
-            const overdue = t.status === "Atrasada";
+            const overdue = t.status === "Atrasada" || t.status === "Inconclusa";
             const descKey = `${t.id}-desc`;
             const titleKey = `${t.id}-title`;
             return (
