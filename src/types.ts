@@ -205,7 +205,6 @@ export const ICONES_AREA: Record<string, string> = {
 
 export type View =
   | "tabela"
-  | "kanban"
   | "arquivadas"
   | "agenda"
   | "semanal"

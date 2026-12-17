@@ -15,10 +15,9 @@ interface Props {
   onEdit: (t: Tarefa) => void;
   onToggleArchive: (t: Tarefa) => void;
   onDelete: (t: Tarefa) => void;
-  onDragStart?: (id: string) => void;
 }
 
-export function TaskCard({ t, onEdit, onToggleArchive, onDelete, onDragStart }: Props) {
+export function TaskCard({ t, onEdit, onToggleArchive, onDelete }: Props) {
   const [expanded, setExpanded] = useState(false);
   const session = useSession();
   const writable = canWrite(session);
@@ -31,12 +30,6 @@ export function TaskCard({ t, onEdit, onToggleArchive, onDelete, onDragStart }: 
     <div
       className="task-card"
       style={{ ["--status-color" as string]: color }}
-      draggable={writable}
-      onDragStart={(e) => {
-        if (!writable) return;
-        e.dataTransfer.setData("text", t.id);
-        onDragStart?.(t.id);
-      }}
     >
       <div className="card-top">
         {icon && (

@@ -12,7 +12,6 @@ import { ToastContainer } from "@/components/ToastContainer";
 import { SummaryBar } from "@/components/SummaryBar";
 import { DashboardView } from "@/components/DashboardView";
 import { TabelaView } from "@/components/TabelaView";
-import { KanbanView } from "@/components/KanbanView";
 import { AgendaView } from "@/components/AgendaView";
 import { AtividadesFixasView } from "@/components/AtividadesFixasView";
 import { ResponsaveisView } from "@/components/ResponsaveisView";
@@ -26,7 +25,7 @@ import { NotificacoesItem } from "@/components/NotificacoesItem";
 import { ViewTabs } from "@/components/ViewTabs";
 import { fmtDate } from "@/components/TaskCard";
 
-const VIEWS_VALIDAS: View[] = ["tabela", "kanban", "arquivadas", "agenda", "semanal", "responsaveis", "direcionar", "reunioes", "minhas"];
+const VIEWS_VALIDAS: View[] = ["tabela", "arquivadas", "agenda", "semanal", "responsaveis", "direcionar", "reunioes", "minhas"];
 
 export default function Home() {
   const [tarefas, setTarefas] = useState<Tarefa[]>([]);
@@ -49,7 +48,7 @@ export default function Home() {
   const meuResponsavel = isDiretor ? session?.responsavel ?? "" : "";
 
   useEffect(() => {
-    if (isMobile && (view === "kanban" || view === "direcionar")) setView("tabela");
+    if (isMobile && (view === "direcionar")) setView("tabela");
   }, [isMobile, view]);
 
   useEffect(() => {
@@ -175,18 +174,6 @@ export default function Home() {
       toast(`"${t.tarefa}" adicionada para ${t.diaSemana.toLowerCase()}, ${data.split("-").reverse().slice(0, 2).join("/")} (${t.responsavel}). Veja na Lista ou na Agenda dessa semana.`, "success");
     } catch (e) {
       toast(`Erro ao adicionar tarefa: ${e instanceof Error ? e.message : ""}`, "error");
-    }
-  }
-
-  async function handleKanbanDrop(id: string, status: Status) {
-    const t = tarefas.find((x) => x.id === id);
-    if (!t || t.status === status) return;
-    try {
-      const updated = await api.update(id, { status });
-      setTarefas((prev) => prev.map((x) => (x.id === id ? updated : x)));
-      toast(`Tarefa movida para ${status}`, "success");
-    } catch {
-      toast("Erro ao mover tarefa", "error");
     }
   }
 
@@ -354,14 +341,6 @@ export default function Home() {
             </div>
           ) : view === "tabela" ? (
             <TabelaView key="tabela" list={filtered} onEdit={openEdit} onToggleArchive={handleToggleArchive} onDelete={setDeleteTarget} />
-          ) : view === "kanban" ? (
-            <KanbanView
-              list={filtered}
-              onEdit={openEdit}
-              onToggleArchive={handleToggleArchive}
-              onDelete={setDeleteTarget}
-              onDrop={handleKanbanDrop}
-            />
           ) : view === "arquivadas" ? (
             <TabelaView key="arquivadas" list={filtered} onEdit={openEdit} onToggleArchive={handleToggleArchive} onDelete={setDeleteTarget} />
           ) : view === "minhas" ? (

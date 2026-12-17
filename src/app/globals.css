@@ -421,15 +421,6 @@ td.expandable-clamp2.expanded {
 .tbl-action-icon:hover { color: var(--accent); background: var(--accent-dim); }
 .tbl-action-icon.danger:hover { color: var(--danger); background: var(--danger-dim); }
 
-.kanban-board { display: flex; gap: 14px; align-items: flex-start; overflow-x: auto; padding-bottom: 8px; }
-.kanban-col { flex: 1; min-width: 260px; max-width: 320px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: var(--transition); }
-.kanban-col.drag-over { border-color: var(--border-accent); box-shadow: 0 0 0 2px var(--accent-dim); }
-.kanban-header { padding: 12px 14px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); background: var(--surface2); }
-.kanban-header .col-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-.kanban-header .col-name { font-family: var(--font-head); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--fg-muted); }
-.kanban-header .col-count { margin-left: auto; background: var(--surface2); border: 1px solid var(--border); border-radius: 99px; padding: 1px 8px; font-size: 11px; font-weight: 700; color: var(--fg-muted); }
-.kanban-cards { padding: 10px; min-height: 100px; display: flex; flex-direction: column; gap: 8px; }
-.kanban-cards .task-card { margin: 0; }
 
 .modal-overlay {
   display: none;
@@ -925,7 +916,7 @@ textarea.form-control { resize: vertical; min-height: 80px; font-family: var(--f
 .mobile-header-solo .mobile-header-title { gap: 14px; font-size: 1.3em; }
 .mobile-header-solo .avatar-badge { box-shadow: 0 0 0 3px var(--accent-dim); }
 
-/* ── RESPONSIVE: MAIN APP (Lista/Cards/Kanban/Agenda/etc.) ON SMALL SCREENS ── */
+/* ── RESPONSIVE: MAIN APP (Lista/Cards/Agenda/etc.) ON SMALL SCREENS ── */
 @media (max-width: 768px) {
   #app { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
 

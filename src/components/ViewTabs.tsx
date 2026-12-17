@@ -61,7 +61,6 @@ export function ViewTabs({ view, onSelect, ativo }: Props) {
       {!isDiretor && aba("reunioes", "fa-people-group", "REUNIÃO")}
       {aba("semanal", "fa-repeat", isMobile ? "FIXO" : "FIXOS")}
       {!isDiretor && !isMobile && aba("direcionar", "fa-arrow-right-arrow-left", "DIRECIONAR")}
-      {!isDiretor && !isMobile && aba("kanban", "fa-columns", "KANBAN")}
       {writable && pagina("aniversariantes", "/aniversariantes", "fa-cake-candles", "ANIVERSARIANTES")}
       {!isDiretor &&
         (isMobile
