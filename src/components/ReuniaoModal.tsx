@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { Modalidade, PARTICIPANTES_OPCOES, Reuniao } from "@/types";
+import { useModal } from "@/hooks/useModal";
 
 interface FormState {
   data: string;
@@ -23,6 +24,7 @@ interface Props {
 }
 
 export function ReuniaoModal({ open, editing, onClose, onSave }: Props) {
+  const janela = useModal(open, onClose);
   const [form, setForm] = useState<FormState>(empty());
   const [error, setError] = useState("");
 
@@ -53,7 +55,7 @@ export function ReuniaoModal({ open, editing, onClose, onSave }: Props) {
 
   return (
     <div className="modal-overlay open">
-      <div className="modal-box" style={{ maxWidth: 420 }}>
+      <div className="modal-box" ref={janela} role="dialog" aria-modal="true" aria-label={editing ? "Editar Reunião" : "Nova Reunião"} tabIndex={-1} style={{ maxWidth: 420 }}>
         <div className="modal-header">
           <span className="modal-title">{editing ? "Editar Reunião" : "Nova Reunião"}</span>
           <button className="modal-close" onClick={onClose}>
@@ -62,10 +64,10 @@ export function ReuniaoModal({ open, editing, onClose, onSave }: Props) {
         </div>
         <form onSubmit={handleSubmit} noValidate>
           <div className="form-group">
-            <label>
+            <label htmlFor="reuniao-campo-1">
               Data <span>*</span>
             </label>
-            <input
+            <input id="reuniao-campo-1"
               type="date"
               className="form-control"
               value={form.data}
@@ -75,8 +77,8 @@ export function ReuniaoModal({ open, editing, onClose, onSave }: Props) {
           </div>
 
           <div className="form-group">
-            <label>Participantes</label>
-            <select className="form-control" value={form.participantes} onChange={(e) => set("participantes", e.target.value)}>
+            <label htmlFor="reuniao-campo-2">Participantes</label>
+            <select id="reuniao-campo-2" className="form-control" value={form.participantes} onChange={(e) => set("participantes", e.target.value)}>
               <option value="">Selecione...</option>
               {PARTICIPANTES_OPCOES.map((p) => (
                 <option key={p}>{p}</option>
@@ -86,7 +88,7 @@ export function ReuniaoModal({ open, editing, onClose, onSave }: Props) {
 
           <div className="form-group">
             <label>Modalidade</label>
-            <div className="form-toggle">
+            <div className="form-toggle" role="group" aria-label="Modalidade">
               <button type="button" className={form.modalidade === "Online" ? "active" : ""} onClick={() => set("modalidade", "Online")}>
                 Online
               </button>

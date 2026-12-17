@@ -18,16 +18,18 @@ export function SummaryBar({ tarefas, statusFilter, onToggle }: Props) {
   return (
     <div id="summary-bar">
       {STATUSES.map((s) => (
-        <div
+        <button
+          type="button"
+          aria-pressed={statusFilter === s}
           key={s}
           className={`sum-pill${statusFilter === s ? " active" : ""}`}
           onClick={() => onToggle(s)}
           title={`${s}: ${counts[s]}`}
         >
-          <div className="dot" style={{ background: STATUS_COLORS[s] }} />
+          <span className="dot" style={{ background: STATUS_COLORS[s] }} />
           <span className="label">{s}</span>
           <span className="count">{counts[s]}</span>
-        </div>
+        </button>
       ))}
       <div className="sum-total">
         <i className="fas fa-layer-group" />

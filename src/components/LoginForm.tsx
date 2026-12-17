@@ -47,8 +47,8 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
         </div>
 
         <div className="form-group">
-          <label>Login</label>
-          <input
+          <label htmlFor="login-campo-1">Login</label>
+          <input id="login-campo-1"
             type="text"
             className="form-control"
             autoComplete="username"
@@ -60,8 +60,8 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
         </div>
 
         <div className="form-group">
-          <label>Senha</label>
-          <input
+          <label htmlFor="login-campo-2">Senha</label>
+          <input id="login-campo-2"
             type="password"
             className="form-control"
             autoComplete="current-password"

@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { AREAS, DIAS_SEMANA, MINISTERIOS, REDES_SOCIAIS_TAREFA, RESPONSAVEIS, RESPONSAVEL_ARMAZENAR, STATUSES, Status, Tarefa, TIPOS, TIPOS_CRONOGRAMA_POSTAGENS } from "@/types";
 import { useSession } from "./SessionProvider";
 import { canEditTarefa, canWrite } from "@/lib/permissions";
+import { useModal } from "@/hooks/useModal";
 
 type FormState = {
   tarefa: string;
@@ -55,6 +56,7 @@ interface Props {
 }
 
 export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete, responsaveisOptions, defaultResponsavel }: Props) {
+  const janela = useModal(open, onClose);
   const [form, setForm] = useState<FormState>(empty());
   const [extraLinks, setExtraLinks] = useState<string[]>([]);
   const [error, setError] = useState("");
@@ -121,7 +123,7 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
 
   return (
     <div className="modal-overlay open">
-      <div className="modal-box task-modal-box">
+      <div className="modal-box task-modal-box" ref={janela} role="dialog" aria-modal="true" aria-label={editing ? "Editar Tarefa" : "Nova Tarefa"} tabIndex={-1}>
         <div className="modal-header">
           <span className="modal-title">{editing ? "Editar Tarefa" : "Nova Tarefa"}</span>
           <button className="modal-close" onClick={onClose}>
@@ -137,10 +139,10 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
           )}
           <div className="task-modal-fields">
           <div className="form-group">
-            <label>
+            <label htmlFor="task-campo-1">
               Título da tarefa <span>*</span>
             </label>
-            <input
+            <input id="task-campo-1"
               type="text"
               className="form-control"
               placeholder="Descreva a tarefa brevemente"
@@ -153,10 +155,10 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
 
           <div className="form-row">
             <div className="form-group">
-              <label>
+              <label htmlFor="task-campo-2">
                 Demandante <span>*</span>
               </label>
-              <select
+              <select id="task-campo-2"
                 className="form-control"
                 value={form.area}
                 onChange={(e) => set("area", e.target.value)}
@@ -173,8 +175,8 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
               </select>
             </div>
             <div className="form-group">
-              <label>Ministério</label>
-              <select
+              <label htmlFor="task-campo-3">Ministério</label>
+              <select id="task-campo-3"
                 className="form-control"
                 value={form.ministerio}
                 onChange={(e) => set("ministerio", e.target.value)}
@@ -191,10 +193,10 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
 
           <div className="form-row">
             <div className="form-group">
-              <label>
+              <label htmlFor="task-campo-4">
                 Responsável <span>*</span>
               </label>
-              <select
+              <select id="task-campo-4"
                 className="form-control"
                 value={form.responsavel}
                 onChange={(e) => set("responsavel", e.target.value)}
@@ -213,8 +215,8 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
 
           <div className="form-row">
             <div className="form-group">
-              <label>Tipo</label>
-              <select
+              <label htmlFor="task-campo-5">Tipo</label>
+              <select id="task-campo-5"
                 className="form-control"
                 value={form.tipo}
                 onChange={(e) => set("tipo", e.target.value)}
@@ -227,8 +229,8 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
               </select>
             </div>
             <div className="form-group">
-              <label>Rede Social</label>
-              <select
+              <label htmlFor="task-campo-6">Rede Social</label>
+              <select id="task-campo-6"
                 className="form-control"
                 value={form.redeSocial}
                 onChange={(e) => set("redeSocial", e.target.value)}
@@ -243,8 +245,8 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
           </div>
 
           <div className="form-group task-modal-desc">
-            <label>Descrição</label>
-            <textarea
+            <label htmlFor="task-campo-7">Descrição</label>
+            <textarea id="task-campo-7"
               className="form-control"
               rows={3}
               placeholder="Detalhes, contexto, observações..."
@@ -265,6 +267,7 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
             </div>
             <input
               type="url"
+              aria-label="Link"
               className="form-control"
               placeholder="https://..."
               value={form.link}
@@ -276,6 +279,7 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
               <div key={i} style={{ display: "flex", gap: 6, marginTop: 6 }}>
                 <input
                   type="url"
+                  aria-label={`Link extra ${i + 1}`}
                   className="form-control"
                   placeholder="https://..."
                   value={valor}
@@ -300,10 +304,10 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
             <>
           <div className="form-row">
             <div className="form-group">
-              <label>
+              <label htmlFor="task-campo-8">
                 Solicitação <span>*</span>
               </label>
-              <input
+              <input id="task-campo-8"
                 type="date"
                 className="form-control"
                 value={form.solicitacao}
@@ -313,8 +317,8 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
               />
             </div>
             <div className="form-group">
-              <label>Feedback</label>
-              <input
+              <label htmlFor="task-campo-9">Feedback</label>
+              <input id="task-campo-9"
                 type="date"
                 className="form-control"
                 value={form.feedback}
@@ -326,10 +330,10 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
 
           <div className="form-row">
             <div className="form-group">
-              <label>
+              <label htmlFor="task-campo-10">
                 Entrega <span>*</span>
               </label>
-              <input
+              <input id="task-campo-10"
                 type="date"
                 className="form-control"
                 value={form.entrega}
@@ -339,8 +343,8 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
               />
             </div>
             <div className="form-group">
-              <label>Horário de Entrega/Publicação</label>
-              <input
+              <label htmlFor="task-campo-11">Horário de Entrega/Publicação</label>
+              <input id="task-campo-11"
                 type="time"
                 className="form-control"
                 value={form.horarioPublicacao}
@@ -355,8 +359,8 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
           {form.fixa && (
             <div className="form-row">
               <div className="form-group">
-                <label>Horário de Entrega/Publicação</label>
-                <input
+                <label htmlFor="task-campo-12">Horário de Entrega/Publicação</label>
+                <input id="task-campo-12"
                   type="time"
                   className="form-control"
                   value={form.horarioPublicacao}
@@ -369,10 +373,10 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
 
           <div className="form-row">
             <div className="form-group">
-              <label>
+              <label htmlFor="task-campo-13">
                 Status <span>*</span>
               </label>
-              <select
+              <select id="task-campo-13"
                 className="form-control"
                 value={form.status}
                 onChange={(e) => set("status", e.target.value as Status)}
@@ -386,8 +390,8 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
 
             {!readOnly && canWrite(session) && (
               <div className="form-group">
-                <label>Periodicidade</label>
-                <select
+                <label htmlFor="task-campo-14">Periodicidade</label>
+                <select id="task-campo-14"
                   className="form-control"
                   value={form.fixa ? "Fixa" : "Única"}
                   onChange={(e) => setForm((f) => ({ ...f, fixa: e.target.value === "Fixa", diaSemana: e.target.value === "Fixa" ? f.diaSemana : "" }))}
@@ -402,10 +406,10 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
           {form.fixa && gestor && (
             <div className="form-row">
               <div className="form-group">
-                <label>
+                <label htmlFor="task-campo-15">
                   Dia da semana <span>*</span>
                 </label>
-                <select className="form-control" value={form.diaSemana} onChange={(e) => set("diaSemana", e.target.value)}>
+                <select id="task-campo-15" className="form-control" value={form.diaSemana} onChange={(e) => set("diaSemana", e.target.value)}>
                   <option value="" disabled>
                     Selecione...
                   </option>
@@ -418,7 +422,7 @@ export function TaskModal({ open, editing, onClose, onSave, onGenerate, onDelete
               {editing?.fixa && (
                 <div className="form-group">
                   <label>Adicionar à Lista</label>
-                  <div className="form-toggle">
+                  <div className="form-toggle" role="group" aria-label="Adicionar à Lista">
                     <button
                       type="button"
                       className={added ? "active" : ""}

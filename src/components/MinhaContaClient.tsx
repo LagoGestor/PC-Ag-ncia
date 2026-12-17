@@ -61,28 +61,28 @@ export function MinhaContaClient({ nomeInicial, loginInicial, nivelLabel }: Prop
 
       <form className="cadastrar-login-form" onSubmit={handleSubmit}>
         <div className="form-group">
-          <label>
+          <label htmlFor="minhaconta-campo-1">
             Nome <span>*</span>
           </label>
-          <input type="text" className="form-control" value={nome} onChange={(e) => setNome(e.target.value)} required />
+          <input id="minhaconta-campo-1" type="text" className="form-control" value={nome} onChange={(e) => setNome(e.target.value)} required />
         </div>
 
         <div className="form-group">
-          <label>
+          <label htmlFor="minhaconta-campo-2">
             Login <span>*</span>
           </label>
-          <input type="text" className="form-control" value={login} onChange={(e) => setLogin(e.target.value)} required />
+          <input id="minhaconta-campo-2" type="text" className="form-control" value={login} onChange={(e) => setLogin(e.target.value)} required />
         </div>
 
         <div className="form-group">
-          <label>Nível de acesso</label>
-          <input type="text" className="form-control" value={nivelLabel} disabled />
+          <label htmlFor="minhaconta-campo-3">Nível de acesso</label>
+          <input id="minhaconta-campo-3" type="text" className="form-control" value={nivelLabel} disabled />
         </div>
 
         <div className="form-row">
           <div className="form-group">
-            <label>Nova senha</label>
-            <input
+            <label htmlFor="minhaconta-campo-4">Nova senha</label>
+            <input id="minhaconta-campo-4"
               type="text"
               className="form-control"
               placeholder="Deixe em branco para manter a atual"
@@ -91,8 +91,8 @@ export function MinhaContaClient({ nomeInicial, loginInicial, nivelLabel }: Prop
             />
           </div>
           <div className="form-group">
-            <label>Confirmar nova senha</label>
-            <input
+            <label htmlFor="minhaconta-campo-5">Confirmar nova senha</label>
+            <input id="minhaconta-campo-5"
               type="text"
               className="form-control"
               value={confirmarSenha}

@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { RESPONSAVEIS_VISIVEIS, ResponsabilidadeFixa } from "@/types";
+import { useModal } from "@/hooks/useModal";
 
 type FormState = { responsavel: string; atividade: string; descricao: string };
 
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export function ResponsabilidadeFixaModal({ open, editing, onClose, onSave, onDelete }: Props) {
+  const janela = useModal(open, onClose);
   const [form, setForm] = useState<FormState>(empty);
   const [error, setError] = useState("");
 
@@ -42,7 +44,7 @@ export function ResponsabilidadeFixaModal({ open, editing, onClose, onSave, onDe
 
   return (
     <div className="modal-overlay open" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal-box">
+      <div className="modal-box" ref={janela} role="dialog" aria-modal="true" aria-label={editing ? "Editar Responsabilidade Fixa" : "Nova Responsabilidade Fixa"} tabIndex={-1}>
         <div className="modal-header">
           <span className="modal-title">{editing ? "Editar Responsabilidade Fixa" : "Nova Responsabilidade Fixa"}</span>
           <button className="modal-close" onClick={onClose}>
@@ -51,10 +53,10 @@ export function ResponsabilidadeFixaModal({ open, editing, onClose, onSave, onDe
         </div>
         <form onSubmit={handleSubmit} noValidate>
           <div className="form-group">
-            <label>
+            <label htmlFor="responsabilidadefixa-campo-1">
               Responsável <span>*</span>
             </label>
-            <select className="form-control" value={form.responsavel} onChange={(e) => set("responsavel", e.target.value)} required>
+            <select id="responsabilidadefixa-campo-1" className="form-control" value={form.responsavel} onChange={(e) => set("responsavel", e.target.value)} required>
               <option value="" disabled>
                 Selecione...
               </option>
@@ -65,10 +67,10 @@ export function ResponsabilidadeFixaModal({ open, editing, onClose, onSave, onDe
           </div>
 
           <div className="form-group">
-            <label>
+            <label htmlFor="responsabilidadefixa-campo-2">
               Atividade Fixa <span>*</span>
             </label>
-            <input
+            <input id="responsabilidadefixa-campo-2"
               type="text"
               className="form-control"
               placeholder="Ex.: Gerenciar o Instagram da Agência"
@@ -79,8 +81,8 @@ export function ResponsabilidadeFixaModal({ open, editing, onClose, onSave, onDe
           </div>
 
           <div className="form-group">
-            <label>Descrição</label>
-            <textarea
+            <label htmlFor="responsabilidadefixa-campo-3">Descrição</label>
+            <textarea id="responsabilidadefixa-campo-3"
               className="form-control"
               rows={4}
               placeholder="Detalhes dessa responsabilidade..."

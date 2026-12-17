@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useModal } from "@/hooks/useModal";
 
 interface Props {
   open: boolean;
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function ReportModal({ open, onClose, onGenerate }: Props) {
+  const janela = useModal(open, onClose);
   const [inicio, setInicio] = useState("");
   const [fim, setFim] = useState("");
 
@@ -16,7 +18,7 @@ export function ReportModal({ open, onClose, onGenerate }: Props) {
 
   return (
     <div className="modal-overlay open">
-      <div className="modal-box" style={{ maxWidth: 380 }}>
+      <div className="modal-box" ref={janela} role="dialog" aria-modal="true" aria-label="Gerar Relatório" tabIndex={-1} style={{ maxWidth: 380 }}>
         <div className="modal-header">
           <span className="modal-title">Gerar Relatório</span>
           <button className="modal-close" onClick={onClose}>
@@ -30,16 +32,16 @@ export function ReportModal({ open, onClose, onGenerate }: Props) {
 
         <div className="form-row">
           <div className="form-group">
-            <label>
+            <label htmlFor="report-campo-1">
               De <span>*</span>
             </label>
-            <input type="date" className="form-control" value={inicio} onChange={(e) => setInicio(e.target.value)} required />
+            <input id="report-campo-1" type="date" className="form-control" value={inicio} onChange={(e) => setInicio(e.target.value)} required />
           </div>
           <div className="form-group">
-            <label>
+            <label htmlFor="report-campo-2">
               Até <span>*</span>
             </label>
-            <input type="date" className="form-control" value={fim} onChange={(e) => setFim(e.target.value)} required />
+            <input id="report-campo-2" type="date" className="form-control" value={fim} onChange={(e) => setFim(e.target.value)} required />
           </div>
         </div>
 

@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { Assunto } from "@/types";
+import { useModal } from "@/hooks/useModal";
 
 interface FormState {
   tema: string;
@@ -20,6 +21,7 @@ interface Props {
 }
 
 export function AssuntoModal({ open, editing, onClose, onSave }: Props) {
+  const janela = useModal(open, onClose);
   const [form, setForm] = useState<FormState>(empty());
   const [error, setError] = useState("");
 
@@ -55,7 +57,7 @@ export function AssuntoModal({ open, editing, onClose, onSave }: Props) {
 
   return (
     <div className="modal-overlay open">
-      <div className="modal-box" style={{ maxWidth: 480 }}>
+      <div className="modal-box" ref={janela} role="dialog" aria-modal="true" aria-label={editing ? "Editar Assunto" : "Novo Assunto"} tabIndex={-1} style={{ maxWidth: 480 }}>
         <div className="modal-header">
           <span className="modal-title">{editing ? "Editar Assunto" : "Novo Assunto"}</span>
           <button className="modal-close" onClick={onClose}>
@@ -64,10 +66,10 @@ export function AssuntoModal({ open, editing, onClose, onSave }: Props) {
         </div>
         <form onSubmit={handleSubmit} noValidate>
           <div className="form-group">
-            <label>
+            <label htmlFor="assunto-campo-1">
               Tema <span>*</span>
             </label>
-            <input
+            <input id="assunto-campo-1"
               type="text"
               className="form-control"
               placeholder="Assunto tratado"
@@ -78,8 +80,8 @@ export function AssuntoModal({ open, editing, onClose, onSave }: Props) {
           </div>
 
           <div className="form-group">
-            <label>Descrição</label>
-            <textarea
+            <label htmlFor="assunto-campo-2">Descrição</label>
+            <textarea id="assunto-campo-2"
               className="form-control"
               rows={3}
               placeholder="Detalhes do que foi discutido"
@@ -89,8 +91,8 @@ export function AssuntoModal({ open, editing, onClose, onSave }: Props) {
           </div>
 
           <div className="form-group">
-            <label>Encaminhamento</label>
-            <textarea
+            <label htmlFor="assunto-campo-3">Encaminhamento</label>
+            <textarea id="assunto-campo-3"
               className="form-control"
               rows={3}
               placeholder="O que ficou decidido / próximos passos"
@@ -100,8 +102,8 @@ export function AssuntoModal({ open, editing, onClose, onSave }: Props) {
           </div>
 
           <div className="form-group">
-            <label>Responsável</label>
-            <input
+            <label htmlFor="assunto-campo-4">Responsável</label>
+            <input id="assunto-campo-4"
               type="text"
               className="form-control"
               placeholder="Quem vai encaminhar"

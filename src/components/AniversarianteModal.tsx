@@ -3,6 +3,7 @@
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { Aniversariante, MESES } from "@/types";
 import { resizeImageToDataUrl } from "@/lib/imagem";
+import { useModal } from "@/hooks/useModal";
 
 type FormState = {
   foto: string;
@@ -24,6 +25,7 @@ interface Props {
 }
 
 export function AniversarianteModal({ open, editing, onClose, onSave }: Props) {
+  const janela = useModal(open, onClose);
   const [form, setForm] = useState<FormState>(empty);
   const [error, setError] = useState("");
 
@@ -85,7 +87,7 @@ export function AniversarianteModal({ open, editing, onClose, onSave }: Props) {
 
   return (
     <div className="modal-overlay open" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="modal-box">
+      <div className="modal-box" ref={janela} role="dialog" aria-modal="true" aria-label={editing ? "Editar Aniversariante" : "Novo Aniversariante"} tabIndex={-1}>
         <div className="modal-header">
           <span className="modal-title">{editing ? "Editar Aniversariante" : "Novo Aniversariante"}</span>
           <button className="modal-close" onClick={onClose}>
@@ -117,10 +119,10 @@ export function AniversarianteModal({ open, editing, onClose, onSave }: Props) {
           </div>
 
           <div className="form-group">
-            <label>
+            <label htmlFor="aniversariante-campo-1">
               Nome <span>*</span>
             </label>
-            <input
+            <input id="aniversariante-campo-1"
               type="text"
               className="form-control"
               placeholder="Nome completo"
@@ -132,8 +134,8 @@ export function AniversarianteModal({ open, editing, onClose, onSave }: Props) {
 
           <div className="form-row">
             <div className="form-group">
-              <label>Dia</label>
-              <select className="form-control" value={form.dia} onChange={(e) => set("dia", e.target.value)}>
+              <label htmlFor="aniversariante-campo-2">Dia</label>
+              <select id="aniversariante-campo-2" className="form-control" value={form.dia} onChange={(e) => set("dia", e.target.value)}>
                 <option value="">—</option>
                 {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
                   <option key={d} value={d}>
@@ -143,8 +145,8 @@ export function AniversarianteModal({ open, editing, onClose, onSave }: Props) {
               </select>
             </div>
             <div className="form-group">
-              <label>Mês</label>
-              <select className="form-control" value={form.mes} onChange={(e) => set("mes", e.target.value)}>
+              <label htmlFor="aniversariante-campo-3">Mês</label>
+              <select id="aniversariante-campo-3" className="form-control" value={form.mes} onChange={(e) => set("mes", e.target.value)}>
                 <option value="">—</option>
                 {MESES.map((m, i) => (
                   <option key={m} value={i + 1}>
@@ -156,8 +158,8 @@ export function AniversarianteModal({ open, editing, onClose, onSave }: Props) {
           </div>
 
           <div className="form-group">
-            <label>Ministério(s)</label>
-            <input
+            <label htmlFor="aniversariante-campo-4">Ministério(s)</label>
+            <input id="aniversariante-campo-4"
               type="text"
               className="form-control"
               placeholder="Ex.: Global, Hero..."
@@ -168,8 +170,8 @@ export function AniversarianteModal({ open, editing, onClose, onSave }: Props) {
 
           <div className="form-row">
             <div className="form-group">
-              <label>Cargo eclesiástico</label>
-              <input
+              <label htmlFor="aniversariante-campo-5">Cargo eclesiástico</label>
+              <input id="aniversariante-campo-5"
                 type="text"
                 className="form-control"
                 placeholder="Ex.: Pastor, Diácono..."
@@ -178,8 +180,8 @@ export function AniversarianteModal({ open, editing, onClose, onSave }: Props) {
               />
             </div>
             <div className="form-group">
-              <label>Instagram</label>
-              <input
+              <label htmlFor="aniversariante-campo-6">Instagram</label>
+              <input id="aniversariante-campo-6"
                 type="text"
                 className="form-control"
                 placeholder="@usuario"

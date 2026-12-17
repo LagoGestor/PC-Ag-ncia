@@ -226,10 +226,13 @@ a { color: inherit; text-decoration: none; }
   transition: var(--transition);
   flex-shrink: 0;
   user-select: none;
+  font: inherit;
+  color: inherit;
 }
+.modal-box:focus { outline: none; }
 .sum-pill:hover { border-color: var(--border-hover); background: var(--surface-hover); }
 .sum-pill.active { background: var(--accent-dim); border-color: var(--border-accent); }
-.sum-pill .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sum-pill .dot { display: block; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .sum-pill .label { font-size: 11px; font-weight: 600; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.5px; }
 .sum-pill .count { font-size: 13px; font-weight: 700; font-family: var(--font-head); }
 .sum-total { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--fg-muted); font-weight: 600; flex-shrink: 0; }
@@ -1241,7 +1244,7 @@ tr.aniversariante-semana td { color: var(--accent); font-weight: 700; }
 .ps-day-body { display: flex; flex-direction: column; gap: 16px; flex: 1; }
 .ps-empty {
   flex: 1; min-height: 80px; display: flex; align-items: center; justify-content: center;
-  border: 1px dashed var(--border); border-radius: var(--radius); font-size: 12px; color: var(--fg-disabled);
+  border: 1px dashed var(--border); border-radius: var(--radius); font-size: 12px; color: var(--fg-muted);
 }
 .ps-post {
   position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 16px 16px 20px; cursor: pointer;

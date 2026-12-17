@@ -163,10 +163,10 @@ export function CadastrarLoginClient() {
         </div>
 
         <div className="form-group">
-          <label>
+          <label htmlFor="cadastrarlogin-campo-1">
             Nome <span>*</span>
           </label>
-          <input
+          <input id="cadastrarlogin-campo-1"
             type="text"
             className="form-control"
             placeholder="Nome que aparece ao lado da foto ao logar"
@@ -179,10 +179,10 @@ export function CadastrarLoginClient() {
 
         <div className="form-row">
           <div className="form-group">
-            <label>
+            <label htmlFor="cadastrarlogin-campo-2">
               Login <span>*</span>
             </label>
-            <input
+            <input id="cadastrarlogin-campo-2"
               type="text"
               className="form-control"
               autoComplete="off"
@@ -192,10 +192,10 @@ export function CadastrarLoginClient() {
             />
           </div>
           <div className="form-group">
-            <label>
+            <label htmlFor="cadastrarlogin-campo-3">
               Senha {!editingId && <span>*</span>}
             </label>
-            <input
+            <input id="cadastrarlogin-campo-3"
               type="text"
               className="form-control"
               placeholder={editingId ? "Deixe em branco para manter a atual" : ""}
@@ -209,10 +209,10 @@ export function CadastrarLoginClient() {
 
         <div className="form-row">
           <div className="form-group">
-            <label>
+            <label htmlFor="cadastrarlogin-campo-4">
               Nível de acesso <span>*</span>
             </label>
-            <select
+            <select id="cadastrarlogin-campo-4"
               className="form-control"
               value={form.nivel}
               onChange={(e) => setForm((f) => ({ ...f, nivel: e.target.value as Nivel, responsavel: "" }))}
@@ -225,10 +225,10 @@ export function CadastrarLoginClient() {
             </select>
           </div>
           <div className="form-group">
-            <label>
+            <label htmlFor="cadastrarlogin-campo-5">
               Responsável {isExecutor && <span>*</span>}
             </label>
-            <select
+            <select id="cadastrarlogin-campo-5"
               className="form-control"
               value={form.responsavel}
               onChange={(e) => setForm((f) => ({ ...f, responsavel: e.target.value }))}
