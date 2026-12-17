@@ -131,7 +131,7 @@ export function AniversariantesView() {
             <thead>
               <tr>
                 <th>Data</th>
-                <th aria-label="Foto" style={{ width: 52 }} />
+                <th aria-label="Foto" style={{ width: 69 }} />
                 <th>Nome</th>
                 <th>Cargo</th>
               </tr>
@@ -146,7 +146,7 @@ export function AniversariantesView() {
                 >
                   <td>{fmtDiaMes(a.dia, a.mes)}</td>
                   <td>
-                    <FotoAniversariante foto={a.foto} nome={a.nome} size={34} />
+                    <FotoAniversariante foto={a.foto} nome={a.nome} size={51} />
                   </td>
                   <td>
                     <b>{a.nome}</b>
@@ -163,7 +163,7 @@ export function AniversariantesView() {
             <thead>
               <tr>
                 <th>Data</th>
-                <th aria-label="Foto" style={{ width: 56 }} />
+                <th aria-label="Foto" style={{ width: 75 }} />
                 <th>Nome</th>
                 <th>Ministério(s)</th>
                 <th>Cargo Eclesiástico</th>
@@ -176,7 +176,7 @@ export function AniversariantesView() {
                 <tr key={a.id} className={destaqueClasse(a)}>
                   <td>{fmtDiaMes(a.dia, a.mes)}</td>
                   <td>
-                    <FotoAniversariante foto={a.foto} nome={a.nome} size={38} />
+                    <FotoAniversariante foto={a.foto} nome={a.nome} size={57} />
                   </td>
                   <td>
                     <b>{a.nome}</b>
