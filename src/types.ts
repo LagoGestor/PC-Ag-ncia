@@ -34,6 +34,7 @@ export const REDES_SOCIAIS_TAREFA = ["Instagram", "Portal LBC", "Portal Missão 
 
 // Opções do campo "Demandante" (coluna `area` no banco).
 export const AREAS = [
+  "Agência",
   "Lagoinha Brasília",
   "Esdras Perea",
   "Gabriela Perea",
@@ -44,7 +45,6 @@ export const AREAS = [
 ];
 
 export const MINISTERIOS = [
-  "Agência",
   "Administrativo",
   "3ª Idade",
   "À Mesa",
